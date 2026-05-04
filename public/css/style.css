@@ -1,0 +1,5 @@
+/* Course background color classes for seating plan */
+.bg-ce-3rd { background-color: #ffe4e1; }
+.bg-ce-5th { background-color: #e1f7d5; }
+.bg-ce-1st { background-color: #d1e0ff; }
+/* Add more as needed for other courses */

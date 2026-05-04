@@ -1,0 +1,645 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .seating-container {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideRight {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes popIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .seating-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .header-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    animation: slideDown 0.6s ease-out;
+  }
+
+  .header-section h1 {
+    margin: 0;
+    color: #333;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-section p {
+    color: #666;
+    margin: 0;
+  }
+
+  .main-content {
+    display: flex;
+    gap: 30px;
+  }
+
+  .classroom-section {
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    overflow-x: auto;
+    animation: fadeInUp 0.6s ease-out;
+    transition: all 0.3s ease;
+  }
+
+  .classroom-section:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .classroom-section h3 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+    animation: slideRight 0.6s ease-out;
+  }
+
+  .seating-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+  }
+
+  .seating-table thead {
+    background: #f5f5f5;
+  }
+
+  .seating-table th {
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+    color: #667eea;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    font-size: 0.9em;
+  }
+
+  .seating-table td {
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid #ddd;
+    min-width: 60px;
+    font-weight: 500;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+  }
+
+  .seating-table tbody tr:hover td {
+    background-color: rgba(102, 126, 234, 0.05);
+  }
+
+  .seating-table tbody tr:nth-child(odd) {
+    background-color: #fafafa;
+  }
+
+  .seat-filled {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .seat-empty {
+    background: #f0f0f0;
+    color: #999;
+    font-style: italic;
+  }
+
+  .bg-ce-3rd { 
+    background: linear-gradient(135deg, #ffe4e1 0%, #ffd4cc 100%) !important; 
+    color: #333 !important; 
+  }
+  .bg-ce-5th { 
+    background: linear-gradient(135deg, #e1f7d5 0%, #cff0ba 100%) !important; 
+    color: #333 !important; 
+  }
+  .bg-ce-1st { 
+    background: linear-gradient(135deg, #d1e0ff 0%, #b5cfff 100%) !important; 
+    color: #333 !important; 
+  }
+
+  .sidebar {
+    width: 300px;
+  }
+
+  .info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    position: sticky;
+    top: 20px;
+    animation: slideInRight 0.6s ease-out;
+    transition: all 0.3s ease;
+  }
+
+  .info-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .info-card h4 {
+    margin-top: 0;
+    color: #667eea;
+    font-size: 1.2em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+
+  .info-card h4:hover {
+    transform: translateX(5px);
+    color: #764ba2;
+  }
+
+  .info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .info-card li {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    user-select: none;
+  }
+
+  .info-card li:hover {
+    background: rgba(102, 126, 234, 0.08);
+    transform: translateX(5px);
+  }
+
+  .info-card .student-count {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+  }
+
+  .info-card li:hover .student-count {
+    transform: scale(1.1);
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+    animation: slideUp 0.6s ease-out 0.3s both;
+    flex-wrap: wrap;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .btn-export, .btn-back {
+    padding: 15px 40px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    user-select: none;
+  }
+
+  .btn-export {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .btn-export:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-export:active {
+    transform: translateY(-1px);
+  }
+
+  .btn-back {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+  }
+
+  .btn-back:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-3px);
+  }
+
+  .classroom-analytics {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    animation: slideInRight 0.6s ease-out 0.1s both;
+    transition: all 0.3s ease;
+  }
+
+  .classroom-analytics h4 {
+    margin-top: 0;
+    color: #667eea;
+    font-size: 1.2em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+    user-select: none;
+  }
+
+  .classroom-item {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .classroom-item:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    transform: translateX(5px);
+    border-color: #667eea;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  }
+
+  .classroom-item-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1em;
+  }
+
+  .classroom-item-count {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+  }
+
+  .classroom-item:hover .classroom-item-count {
+    transform: scale(1.1);
+  }
+
+  .room-breakdown {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 0.85em;
+    color: #666;
+  }
+
+  .room-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .room-breakdown-item:last-child {
+    border-bottom: none;
+  }
+
+  .room-breakdown-item span:first-child {
+    font-weight: 500;
+  }
+
+  .room-breakdown-item span:last-child {
+    color: #667eea;
+    font-weight: 600;
+  }
+
+  .no-data {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    color: #999;
+  }
+
+  .no-data h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+  }
+
+  @media (max-width: 768px) {
+    .main-content {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+    }
+    .info-card {
+      position: static;
+    }
+  }
+</style>
+
+<div class="seating-container">
+  <div class="seating-wrapper">
+    <div class="header-section">
+      <h1>📋 Seating Plan</h1>
+      <p>Class room seating arrangement for examinations</p>
+    </div>
+
+    <div class="main-content">
+      <div style="flex: 1;">
+        <% if (seatingPlan && Object.keys(seatingPlan).length > 0) { %>
+          <% Object.keys(seatingPlan).forEach(room => { %>
+            <div class="classroom-section">
+              <h3>🏛️ <%= room %></h3>
+              <div style="overflow-x: auto;">
+                <table class="seating-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;">Seat</th>
+                      <% for (let i = 0; i < seatingPlan[room].length; i++) { %>
+                        <th>Row <%= i + 1 %></th>
+                      <% } %>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% 
+                      // Get max columns to transpose properly
+                      let maxCols = Math.max(...seatingPlan[room].map(row => row.length));
+                    %>
+                    <% for (let colIdx = 0; colIdx < maxCols; colIdx++) { %>
+                      <tr>
+                        <td style="font-weight: bold; background: #f5f5f5; color: #667eea;">
+                          Seat <%= colIdx + 1 %>
+                        </td>
+                        <% for (let rowIdx = 0; rowIdx < seatingPlan[room].length; rowIdx++) { %>
+                          <% 
+                            let seat = seatingPlan[room][rowIdx][colIdx] || '';
+                            let student = students.find(s => s.rollNo === seat);
+                            let colorClass = '';
+                            if (student) {
+                              if (student.course === 'B.TECH-CE(3RD)') colorClass = 'bg-ce-3rd';
+                              else if (student.course === 'B.TECH-CE(5TH)') colorClass = 'bg-ce-5th';
+                              else if (student.course === 'B.TECH-CE(1ST)') colorClass = 'bg-ce-1st';
+                            }
+                          %>
+                          <td class="<%= colorClass %> <%= seat ? 'seat-filled' : 'seat-empty' %>">
+                            <%= seat ? seat : "—" %>
+                          </td>
+                        <% } %>
+                      </tr>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <% }) %>
+
+          <div class="action-buttons">
+            <a href="/seating/export" class="btn-export">📥 Export to Excel</a>
+            <a href="/attendance" class="btn-export" style="background: linear-gradient(135deg, #00aa00 0%, #00cc00 100%);">📋 Attendance Sheet</a>
+            <a href="/" class="btn-back">← Back to Home</a>
+          </div>
+        <% } else { %>
+          <div class="no-data">
+            <h3>No Seating Plan Generated</h3>
+            <p>Please upload files and generate the seating plan first.</p>
+            <a href="/" class="btn-back">← Go Back</a>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="sidebar">
+        <div class="classroom-analytics">
+          <h4>🏛️ Classroom Analytics</h4>
+          <% 
+            // Calculate classroom-wise analytics
+            let classroomStats = {};
+            if (seatingPlan && Object.keys(seatingPlan).length > 0) {
+              Object.entries(seatingPlan).forEach(([room, rows]) => {
+                let totalSeats = 0;
+                let courseBreakdown = {};
+                
+                rows.forEach(row => {
+                  row.forEach(seat => {
+                    if (seat) {
+                      totalSeats++;
+                      let student = students.find(s => s.rollNo === seat);
+                      if (student) {
+                        if (!courseBreakdown[student.course]) {
+                          courseBreakdown[student.course] = 0;
+                        }
+                        courseBreakdown[student.course]++;
+                      }
+                    }
+                  });
+                });
+                
+                classroomStats[room] = {
+                  total: totalSeats,
+                  breakdown: courseBreakdown
+                };
+              });
+            }
+          %>
+          
+          <% if (Object.keys(classroomStats).length > 0) { %>
+            <% Object.entries(classroomStats).forEach(([room, stats]) => { %>
+              <div class="classroom-item" onclick="scrollToRoom('<%= room %>')">
+                <span class="classroom-item-name"><%= room %></span>
+                <span class="classroom-item-count"><%= stats.total %> Students</span>
+              </div>
+              <div class="room-breakdown">
+                <% Object.entries(stats.breakdown).forEach(([course, count]) => { %>
+                  <div class="room-breakdown-item">
+                    <span><%= course %></span>
+                    <span><%= count %></span>
+                  </div>
+                <% }) %>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p style="color: #999; text-align: center;">No classroom data available</p>
+          <% } %>
+        </div>
+
+        <div class="info-card">
+          <h4>📊 Course Statistics</h4>
+          <ul>
+            <% if (courseCounts && Object.keys(courseCounts).length > 0) { %>
+              <% Object.entries(courseCounts).forEach(([course, count]) => { %>
+                <li>
+                  <span class="course-name"><%= course %></span>
+                  <span class="student-count"><%= count %></span>
+                </li>
+              <% }) %>
+              <li style="border: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #eee;">
+                <span class="course-name">Total Students</span>
+                <span class="student-count">
+                  <%= Object.values(courseCounts).reduce((a, b) => a + b, 0) %>
+                </span>
+              </li>
+            <% } else { %>
+              <li>No course data available</li>
+            <% } %>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h4>🎨 Legend</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li style="padding: 10px; margin: 5px 0; background: #ffe4e1; border-radius: 6px; border: none;">
+              B.TECH-CE(3RD)
+            </li>
+            <li style="padding: 10px; margin: 5px 0; background: #e1f7d5; border-radius: 6px; border: none;">
+              B.TECH-CE(5TH)
+            </li>
+            <li style="padding: 10px; margin: 5px 0; background: #d1e0ff; border-radius: 6px; border: none;">
+              B.TECH-CE(1ST)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function scrollToRoom(roomName) {
+    // Find all classroom sections
+    const sections = document.querySelectorAll('.classroom-section');
+    let targetSection = null;
+    
+    sections.forEach(section => {
+      const heading = section.querySelector('h3');
+      if (heading && heading.textContent.includes(roomName)) {
+        targetSection = section;
+      }
+    });
+    
+    if (targetSection) {
+      // Smooth scroll to the section
+      targetSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      
+      // Add highlight animation
+      targetSection.style.animation = 'none';
+      setTimeout(() => {
+        targetSection.style.background = '#fff9e6';
+        targetSection.style.borderLeft = '4px solid #667eea';
+        targetSection.style.transition = 'all 0.3s ease';
+        
+        setTimeout(() => {
+          targetSection.style.background = 'white';
+          targetSection.style.borderLeft = 'none';
+        }, 1500);
+      }, 100);
+    }
+  }
+</script>
